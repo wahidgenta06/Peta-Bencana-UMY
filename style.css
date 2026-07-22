@@ -1,0 +1,1165 @@
+:root {
+    --navbar-height: 64px;
+    --brand-blue: #168fe8;
+    --primary: #5a12e8;
+    --primary-dark: #4506c4;
+    --danger: #ff3b22;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #d7dee8;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+}
+
+body {
+    overflow: hidden;
+    background: #d9dde3;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* Navbar */
+
+.navbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--navbar-height);
+    padding: 0 22px;
+    background: var(--brand-blue);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    color: #07172a;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navbar-brand img {
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+    border-radius: 6px;
+    object-fit: contain;
+    background: #ffffff;
+}
+
+.navbar-brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-nav a {
+    padding: 8px 11px;
+    border-radius: 7px;
+    color: #07172a;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.navbar-nav a:hover,
+.navbar-nav a.active {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Peta */
+
+.map-shell {
+    position: fixed;
+    inset: var(--navbar-height) 0 0;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Tombol Filter Leaflet */
+
+.leaflet-control-filter {
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28) !important;
+}
+
+.leaflet-filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 98px;
+    height: 38px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.leaflet-filter-button:hover {
+    background: var(--primary-dark);
+}
+
+.leaflet-filter-button svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.leaflet-top.leaflet-right .leaflet-control-filter {
+    margin-top: 14px;
+    margin-right: 272px;
+}
+
+.leaflet-top.leaflet-right .leaflet-filter-button {
+    width: 98px;
+    min-width: 98px;
+    height: 38px;
+}
+
+/* Popup Filter */
+
+.filter-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(2px);
+}
+
+.filter-backdrop.active {
+    display: flex;
+}
+
+.map-filter-panel {
+    width: min(100%, 350px);
+    overflow: hidden;
+    border: 2px solid #1459b8;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.32);
+    animation: filterPanelShow 0.18s ease-out;
+}
+
+@keyframes filterPanelShow {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.filter-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 14px 14px 6px;
+}
+
+.filter-panel-header p {
+    margin: 0 0 2px;
+    color: #1459b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.filter-panel-header h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.filter-close-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.filter-close-icon:hover {
+    background: #f1f5f9;
+    color: var(--danger);
+}
+
+#mapFilterForm {
+    padding: 5px 14px 14px;
+}
+
+.filter-group {
+    margin-bottom: 10px;
+}
+
+.filter-group label,
+.layer-options legend {
+    display: block;
+    margin-bottom: 6px;
+    color: #273142;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    height: 37px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #273142;
+    font-size: 13px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+}
+
+.layer-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.layer-options legend {
+    grid-column: 1 / -1;
+    padding: 0;
+}
+
+.layer-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.layer-options input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+}
+
+.filter-error {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+.filter-divider {
+    height: 1px;
+    margin: 16px 0;
+    background: #d8dde5;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-button {
+    min-width: 76px;
+    height: 38px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.filter-button:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.filter-button-primary {
+    background: linear-gradient(135deg, #6d28d9, #4f00ee);
+    box-shadow: 0 5px 12px rgba(79, 0, 238, 0.24);
+}
+
+.filter-button-reset {
+    background: #94a9ce;
+    box-shadow: 0 5px 12px rgba(100, 116, 139, 0.2);
+}
+
+.filter-button-close {
+    background: var(--danger);
+    box-shadow: 0 5px 12px rgba(255, 59, 31, 0.25);
+}
+
+/* Grafik */
+
+/* Tombol Kurva Longsor biru */
+
+.chart-toggle {
+    position: absolute;
+    top: 14px;
+    right: 138px;
+    left: auto;
+    z-index: 1250;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 122px;
+    height: 38px;
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: #0b5cff;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+}
+
+.chart-toggle:hover {
+    background: #0048d8;
+}
+
+.sidebar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1300;
+    width: min(720px, calc(100% - 28px));
+    height: min(520px, calc(100% - 28px));
+    overflow: hidden;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.3);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.sidebar.closed {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(24px);
+}
+
+.sidebar.open {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    padding: 0 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.sidebar-header button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#chartContainer {
+    position: relative;
+
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    height: calc(100% - 50px);
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 12px 16px 16px;
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+.landslide-chart-toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+}
+
+.landslide-chart-control {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.landslide-chart-control label {
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#xAxisSelector {
+    width: min(100%, 250px);
+    height: 36px;
+    margin: 0 !important;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #273142;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#xAxisSelector:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+}
+
+.landslide-chart-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid #dbeafe;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 10px;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.landslide-chart-info[data-type="model"] {
+    border-color: #ddd6fe;
+    background: #f5f3ff;
+    color: #5b21b6;
+}
+
+.landslide-chart-info[data-type="warning"] {
+    border-color: #fed7aa;
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.landslide-chart-info[data-type="loading"] {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+}
+#chartCanvasArea {
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+#kritikalChart {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Legenda */
+
+.legenda-kanan {
+    position: absolute;
+    right: 14px;
+    bottom: 24px;
+    z-index: 1000;
+    width: 205px;
+    max-height: calc(100% - 48px);
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    font-size: 11px;
+}
+
+.legenda-kanan h4 {
+    margin: 0 0 9px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.legenda-kanan small {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.legenda-kanan hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 1px dashed #cbd5e1;
+}
+
+#legendaDampak[hidden],
+#legendaIDW[hidden] {
+    display: none;
+}
+
+.legenda-item {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    gap: 8px;
+}
+
+.swatch,
+.bulatan {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.swatch {
+    border-radius: 3px;
+    opacity: 0.75;
+}
+
+.swatch-red {
+    background: #ff0000;
+}
+
+.swatch-orange {
+    background: #ffa500;
+}
+
+.swatch-yellow {
+    background: #ffff00;
+}
+
+.swatch-green {
+    background: #00ff00;
+}
+
+.swatch-cyan {
+    background: #00ffff;
+}
+
+/* Simbol Peta Dampak */
+
+.dampak-banjir {
+    background: rgba(255, 0, 0, 0.28);
+    border: 1.5px solid rgba(220, 38, 38, 0.9);
+}
+
+.size-1 {
+    width: 8px;
+    height: 8px;
+}
+
+.size-2 {
+    width: 14px;
+    height: 14px;
+}
+
+.size-3 {
+    width: 22px;
+    height: 22px;
+}
+
+.size-4 {
+    width: 30px;
+    height: 30px;
+}
+
+/* Simbol Titik Kejadian */
+
+.titik-banjir {
+    width: 10px;
+    height: 10px;
+    background: #ef1b1b;
+    border: 1px solid #b91c1c;
+}
+
+.titik-longsor {
+    width: 10px;
+    height: 10px;
+    background: #1737e8;
+    border: 1px solid #1023a8;
+}
+
+/* Responsif */
+
+@media (max-width: 760px) {
+    .navbar {
+        padding: 0 10px;
+    }
+
+    .navbar-brand {
+        font-size: 14px;
+    }
+
+    .navbar-brand img {
+        width: 42px;
+        height: 42px;
+        margin-right: 8px;
+    }
+
+    .navbar-nav {
+        display: none;
+    }
+
+    .legenda-kanan {
+        right: 8px;
+        bottom: 12px;
+        width: 178px;
+    }
+
+    .chart-toggle {
+        left: 58px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-backdrop {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .map-filter-panel {
+        width: 100%;
+        max-height: calc(100vh - 20px);
+        overflow-y: auto;
+        border-radius: 12px;
+    }
+
+    .layer-options {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .filter-button {
+        width: 100%;
+        min-width: 0;
+        padding: 0 6px;
+    }
+
+    .sidebar {
+        top: 8px;
+        right: 8px;
+        width: calc(100% - 16px);
+        height: calc(100% - 16px);
+    }
+
+    .legenda-kanan {
+        max-height: 44%;
+    }
+}
+/* =====================================================
+   TOMBOL KURVA BANJIR
+===================================================== */
+
+.flood-chart-toggle {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1250;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 38px;
+    padding: 0 16px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: #ef1b1b;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.28);
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+.flood-chart-toggle:hover {
+    background: #c91515;
+    transform: translateY(-1px);
+}
+
+.flood-chart-toggle:active {
+    transform: translateY(0);
+}
+
+/* =====================================================
+   PANEL KURVA BANJIR
+===================================================== */
+
+.flood-sidebar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1450;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(1280px, calc(100% - 28px));
+    height: min(680px, calc(100% - 28px));
+
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.32);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+.flood-sidebar.closed {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(24px);
+}
+
+.flood-sidebar.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Header panel */
+
+.flood-sidebar-header {
+    display: flex;
+    flex: 0 0 58px;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 7px 15px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    background: #ffffff;
+}
+
+.flood-sidebar-header p {
+    margin: 0 0 1px;
+
+    color: #dc2626;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.flood-sidebar-header h3 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.flood-sidebar-header button {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: #f1f5f9;
+    color: #475569;
+
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.flood-sidebar-header button:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+
+.flood-panel-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 12px;
+    overflow: hidden;
+
+    background: #f8fafc;
+}
+
+
+
+.flood-chart-toolbar {
+    display: grid;
+    flex: 0 0 auto;
+
+    grid-template-columns:
+        minmax(260px, 340px)
+        minmax(300px, 1fr);
+
+    align-items: end;
+    gap: 12px;
+
+    padding: 10px;
+
+    border: 1px solid #dbe3ed;
+    border-radius: 9px;
+
+    background: #ffffff;
+}
+
+
+
+.flood-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.flood-filter-group label {
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.flood-filter-group select {
+    width: 100%;
+    height: 36px;
+
+    padding: 0 9px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+
+    background: #ffffff;
+    color: #1e293b;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.flood-filter-group select:focus {
+    border-color: #6d28d9;
+
+    box-shadow:
+        0 0 0 3px rgba(109, 40, 217, 0.12);
+}
+
+
+.flood-map-filter-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+
+    min-height: 36px;
+    padding: 7px 11px;
+
+    border-left: 4px solid #6d28d9;
+    border-radius: 5px;
+
+    background: #f5f3ff;
+}
+
+.flood-map-filter-note strong {
+    color: #5b21b6;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.flood-map-filter-note span {
+    color: #64748b;
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.flood-filter-info {
+    flex: 0 0 auto;
+
+    min-height: 18px;
+    margin: 0;
+    padding: 0 3px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+.flood-chart-card {
+    display: none;
+    flex: 1 1 auto;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 12px;
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    background: #ffffff;
+}
+
+.flood-chart-card.flood-chart-card-active {
+    display: flex;
+}
+
+.flood-chart-card[hidden] {
+    display: none !important;
+}
+
+.flood-chart-card h4 {
+    flex: 0 0 auto;
+
+    margin: 0 0 8px;
+
+    color: #1e293b;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.flood-chart-canvas-wrap {
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+#floodFrequencyChart,
+#floodScatterChart {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* =====================================================
+   RESPONSIF KURVA BANJIR
+===================================================== */
+
+@media (max-width: 900px) {
+    .flood-chart-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .flood-map-filter-note {
+        min-height: 50px;
+    }
+}
+
+@media (max-width: 600px) {
+    .flood-chart-toggle {
+        top: 58px;
+        right: 8px;
+
+        height: 36px;
+        padding: 0 12px;
+
+        font-size: 12px;
+    }
+
+    .flood-sidebar {
+        top: 8px;
+        right: 8px;
+
+        width: calc(100% - 16px);
+        height: calc(100% - 16px);
+
+        border-radius: 10px;
+    }
+
+    .flood-panel-content {
+        padding: 8px;
+        overflow-y: auto;
+    }
+
+    .flood-chart-toolbar {
+        grid-template-columns: 1fr;
+        gap: 8px;
+
+        padding: 8px;
+    }
+
+    .flood-filter-group select {
+        height: 38px;
+    }
+
+    .flood-map-filter-note {
+        min-height: auto;
+        padding: 8px 10px;
+    }
+
+    .flood-chart-card {
+        flex: 0 0 430px;
+
+        min-height: 430px;
+        padding: 8px;
+    }
+}
+
+/* Penyesuaian panel Kurva Longsor */
+@media (max-width: 760px) {
+    .landslide-chart-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .landslide-chart-control,
+    #xAxisSelector {
+        width: 100%;
+    }
+
+    .landslide-chart-info {
+        width: 100%;
+    }
+}

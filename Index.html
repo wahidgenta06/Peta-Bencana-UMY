@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>UMY Peta Bencana Indonesia</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS utama -->
+<link
+    rel="stylesheet"
+    href="style.css?v=20260628_ambang_region_1">
+
+    <!-- Turf untuk IDW -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a
+            href="index.html"
+            class="navbar-brand"
+            aria-label="Halaman utama"
+        >
+            <img
+                src="Logo UMY Terbaru.jpg"
+                alt="Logo Universitas Muhammadiyah Yogyakarta"
+            >
+
+            <span>
+                Peta Kejadian Banjir &amp; Tanah Longsor
+            </span>
+        </a>
+
+        <div class="navbar-nav">
+            <a
+                href="index.html"
+                class="active"
+            >
+                Home
+                        </a>
+            <a href="import.html">
+                Import CSV
+            </a>
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact Me
+            </a>
+        </div>
+    </nav>
+
+    <!-- Area peta -->
+    <main class="map-shell">
+
+        <div
+            id="map"
+            aria-label="Peta kejadian banjir dan tanah longsor"
+        ></div>
+
+        <!-- Tombol membuka grafik -->
+        <button
+            id="toggleSidebarBtn"
+            class="chart-toggle"
+            type="button"
+        >
+            Kurva Longsor
+        </button>
+
+        <!-- Tombol Kurva Banjir -->
+<button
+    id="toggleFloodSidebarBtn"
+    class="flood-chart-toggle"
+    type="button"
+>
+    Kurva Banjir
+</button>
+
+        <!-- Panel grafik -->
+        <aside
+            id="sidebar"
+            class="sidebar closed"
+            aria-hidden="true"
+        >
+            <div class="sidebar-header">
+                <h3>Analisis Kejadian Tanah Longsor</h3>
+
+                <button
+                    id="closeChartBtn"
+                    type="button"
+                    aria-label="Tutup grafik"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div id="chartContainer">
+                <div class="landslide-chart-toolbar">
+                    <div class="landslide-chart-control">
+                        <label for="xAxisSelector">
+                            Pilih Grafik
+                        </label>
+
+                        <select id="xAxisSelector">
+                            <option value="kumulatif_3_hari">
+                                Kumulatif 3 Hari
+                            </option>
+
+                            <option value="kumulatif_5_hari">
+                                Kumulatif 5 Hari
+                            </option>
+
+                            <option value="ambang_A">
+                                Ambang Hujan Region A
+                            </option>
+
+                            <option value="ambang_B">
+                                Ambang Hujan Region B
+                            </option>
+
+                            <option value="ambang_C">
+                                Ambang Hujan Region C
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div id="chartCanvasArea">
+                    <canvas id="kritikalChart"></canvas>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Panel Kurva Banjir -->
+<aside
+    id="floodSidebar"
+    class="flood-sidebar closed"
+    aria-hidden="true"
+>
+    <div class="flood-sidebar-header">
+        <div>
+            <h3>Analisis Kejadian Banjir</h3>
+        </div>
+
+        <button
+            id="closeFloodChartBtn"
+            type="button"
+            aria-label="Tutup kurva banjir"
+        >
+            &times;
+        </button>
+    </div>
+
+<div class="flood-panel-content">
+
+    <div class="flood-chart-filter">
+
+        <div class="flood-filter-group">
+            <label for="floodChartType">
+                Pilih Grafik
+            </label>
+
+            <select id="floodChartType">
+                <option value="frequency">
+                    Total Kejadian per Wilayah
+                </option>
+
+                <option value="scatter">
+                    Hujan Anteseden Efektif vs Hujan Harian
+                </option>
+            </select>
+        </div>
+
+    </div>
+</div>
+
+    <p
+        id="floodFilterInfo"
+        class="flood-filter-info"
+        aria-live="polite"
+    ></p>
+
+    <section
+        id="floodFrequencyCard"
+        class="flood-chart-card flood-chart-card-active"
+    >
+        <h4>
+            Total Kejadian per Wilayah
+        </h4>
+
+        <div class="flood-chart-canvas-wrap">
+            <canvas id="floodFrequencyChart"></canvas>
+        </div>
+    </section>
+
+    <section
+        id="floodScatterCard"
+        class="flood-chart-card"
+        hidden
+    >
+        <h4>
+            Hujan Anteseden Efektif vs Hujan Harian
+        </h4>
+
+        <div class="flood-chart-canvas-wrap">
+            <canvas id="floodScatterChart"></canvas>
+        </div>
+    </section>
+
+</div>
+</aside>
+
+        <!-- Legenda kanan -->
+        <div
+            id="legendaKanan"
+            class="legenda-kanan"
+        >
+            <!-- Legenda IDW -->
+            <div
+                id="legendaIDW"
+                class="legenda-idw"
+                hidden
+            >
+                <h4>Hujan Harian (BMKG)</h4>
+
+                <div class="legenda-item">
+                    <span class="swatch swatch-red"></span>
+                    <span>
+                        &gt; 100 mm (Sangat Lebat)
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span class="swatch swatch-orange"></span>
+                    <span>
+                        50 - 100 mm (Lebat)
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span class="swatch swatch-yellow"></span>
+                    <span>
+                        20 - 50 mm (Sedang)
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span class="swatch swatch-green"></span>
+                    <span>
+                        5 - 20 mm (Ringan)
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span class="swatch swatch-cyan"></span>
+                    <span>
+                        &lt; 5 mm (Sangat Ringan)
+                    </span>
+                </div>
+
+                <hr>
+            </div>
+
+            <!-- Legenda peta dampak -->
+            <div id="legendaDampak">
+                <h4>
+                    Peta Dampak Kejadian
+                    <br>
+
+                    <small>
+                        Berdasarkan Rumah Rusak
+                    </small>
+                </h4>
+
+                <div class="legenda-item">
+                    <span
+                        class="bulatan dampak-banjir size-1"
+                    ></span>
+
+                    <span>
+                        &lt; 10 Unit
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span
+                        class="bulatan dampak-banjir size-2"
+                    ></span>
+
+                    <span>
+                        10 - 50 Unit
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span
+                        class="bulatan dampak-banjir size-3"
+                    ></span>
+
+                    <span>
+                        51 - 100 Unit
+                    </span>
+                </div>
+
+                <div class="legenda-item">
+                    <span
+                        class="bulatan dampak-banjir size-4"
+                    ></span>
+
+                    <span>
+                        &gt; 100 Unit
+                    </span>
+                </div>
+
+                <hr>
+            </div>
+
+            <!-- Legenda titik kejadian -->
+            <h4>Jenis Kejadian</h4>
+
+            <div class="legenda-item">
+                <span
+                    class="bulatan titik-banjir"
+                ></span>
+
+                <span>
+                    Banjir
+                </span>
+            </div>
+
+            <div class="legenda-item">
+                <span
+                    class="bulatan titik-longsor"
+                ></span>
+
+                <span>
+                    Tanah Longsor
+                </span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Backdrop dan popup filter -->
+    <div
+        id="filterBackdrop"
+        class="filter-backdrop"
+        aria-hidden="true"
+    >
+        <section
+            id="mapFilterPanel"
+            class="map-filter-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="filterTitle"
+        >
+            <div class="filter-panel-header">
+                <div>
+                    <p>Filter Peta</p>
+
+                    <h2 id="filterTitle">
+                        Data Kejadian
+                    </h2>
+                </div>
+
+                <button
+                    id="closeFilterIcon"
+                    class="filter-close-icon"
+                    type="button"
+                    aria-label="Tutup filter"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <form
+                id="mapFilterForm"
+                novalidate
+            >
+                <!-- Tanggal awal -->
+                <div class="filter-group">
+                    <label for="tanggalAwal">
+                        Tanggal Awal
+                    </label>
+
+                    <input
+                        type="date"
+                        id="tanggalAwal"
+                        name="tanggal_awal"
+                        value="2010-01-01"
+                    >
+                </div>
+
+                <!-- Tanggal akhir -->
+                <div class="filter-group">
+                    <label for="tanggalAkhir">
+                        Tanggal Akhir
+                    </label>
+
+                    <input
+                        type="date"
+                        id="tanggalAkhir"
+                        name="tanggal_akhir"
+                        value="2025-12-31"
+                    >
+                </div>
+
+                <!-- Provinsi -->
+                <div class="filter-group">
+                    <label for="provinsiFilter">
+                        Pilih Provinsi
+                    </label>
+
+                    <select
+                        id="provinsiFilter"
+                        name="provinsi"
+                    >
+                        <option value="semua">
+                            -- Tampilkan Semua --
+                        </option>
+
+                        <option value="Aceh">
+                            Aceh
+                        </option>
+
+                        <option value="Sumatera Utara">
+                            Sumatera Utara
+                        </option>
+
+                        <option value="Sumatera Barat">
+                            Sumatera Barat
+                        </option>
+
+                        <option value="Riau">
+                            Riau
+                        </option>
+
+                        <option value="Kepulauan Riau">
+                            Kepulauan Riau
+                        </option>
+
+                        <option value="Jambi">
+                            Jambi
+                        </option>
+
+                        <option value="Bengkulu">
+                            Bengkulu
+                        </option>
+
+                        <option value="Sumatera Selatan">
+                            Sumatera Selatan
+                        </option>
+
+                        <option value="Lampung">
+                            Lampung
+                        </option>
+
+                        <option value="Bangka Belitung">
+                            Bangka Belitung
+                        </option>
+
+                        <option value="DKI Jakarta">
+                            DKI Jakarta
+                        </option>
+
+                        <option value="Jawa Barat">
+                            Jawa Barat
+                        </option>
+
+                        <option value="Banten">
+                            Banten
+                        </option>
+
+                        <option value="Jawa Tengah">
+                            Jawa Tengah
+                        </option>
+
+                        <option value="DI Yogyakarta">
+                            DI Yogyakarta
+                        </option>
+
+                        <option value="Jawa Timur">
+                            Jawa Timur
+                        </option>
+
+                        <option value="Bali">
+                            Bali
+                        </option>
+
+                        <option value="Nusa Tenggara Barat">
+                            Nusa Tenggara Barat
+                        </option>
+
+                        <option value="Nusa Tenggara Timur">
+                            Nusa Tenggara Timur
+                        </option>
+
+                        <option value="Kalimantan Barat">
+                            Kalimantan Barat
+                        </option>
+
+                        <option value="Kalimantan Tengah">
+                            Kalimantan Tengah
+                        </option>
+
+                        <option value="Kalimantan Selatan">
+                            Kalimantan Selatan
+                        </option>
+
+                        <option value="Kalimantan Timur">
+                            Kalimantan Timur
+                        </option>
+
+                        <option value="Kalimantan Utara">
+                            Kalimantan Utara
+                        </option>
+
+                        <option value="Sulawesi Utara">
+                            Sulawesi Utara
+                        </option>
+
+                        <option value="Sulawesi Tengah">
+                            Sulawesi Tengah
+                        </option>
+
+                        <option value="Sulawesi Selatan">
+                            Sulawesi Selatan
+                        </option>
+
+                        <option value="Sulawesi Tenggara">
+                            Sulawesi Tenggara
+                        </option>
+
+                        <option value="Gorontalo">
+                            Gorontalo
+                        </option>
+
+                        <option value="Sulawesi Barat">
+                            Sulawesi Barat
+                        </option>
+
+                        <option value="Maluku">
+                            Maluku
+                        </option>
+
+                        <option value="Maluku Utara">
+                            Maluku Utara
+                        </option>
+
+                        <option value="Papua">
+                            Papua
+                        </option>
+
+                        <option value="Papua Barat">
+                            Papua Barat
+                        </option>
+
+                        <option value="Papua Selatan">
+                            Papua Selatan
+                        </option>
+
+                        <option value="Papua Pegunungan">
+                            Papua Pegunungan
+                        </option>
+
+                        <option value="Papua Tengah">
+                            Papua Tengah
+                        </option>
+
+                        <option value="Papua Barat Daya">
+                            Papua Barat Daya
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Pilihan layer -->
+                <fieldset class="layer-options">
+                    <legend>
+                        Data yang Ditampilkan
+                    </legend>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="cbLongsor"
+                            checked
+                        >
+
+                        Tanah Longsor
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="cbBanjir"
+                            checked
+                        >
+
+                        Banjir
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="cbDampak"
+                            checked
+                        >
+
+                        Peta Dampak Kejadian
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="cbIDW"
+                        >
+
+                        Peta IDW Hujan
+                    </label>
+                </fieldset>
+
+                <!-- Pesan validasi -->
+                <p
+                    id="filterError"
+                    class="filter-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+                <div class="filter-divider"></div>
+
+                <!-- Tombol filter -->
+                <div class="filter-actions">
+                    <button
+                        type="submit"
+                        class="filter-button filter-button-primary"
+                    >
+                        Filter
+                    </button>
+
+                    <button
+                        type="button"
+                        id="resetFilterButton"
+                        class="filter-button filter-button-reset"
+                    >
+                        Reset
+                    </button>
+
+                    <button
+                        type="button"
+                        id="closeFilterButton"
+                        class="filter-button filter-button-close"
+                    >
+                        Tutup
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript aplikasi -->
+    <script src="script.js?v=20260628_ambang_region_1"></script>
+    <script src="chart.js?v=20260718_tick_fix_1"></script>
+    <script src="chart_banjir.js?v=20260628_filter_peta_1"></script>
+</body>
+
+</html>

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman kontak interaktif Peneliti Teknik Sipil Universitas Muhammadiyah Yogyakarta.">
+    <meta name="theme-color" content="#b45309">
+    <title>Contact Peneliti | Teknik Sipil UMY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fffaf4;
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-solid: #ffffff;
+            --surface-soft: #fff7ed;
+            --text: #1f2937;
+            --muted: #64748b;
+            --line: rgba(148, 163, 184, 0.26);
+            --brand: #b45309;
+            --brand-2: #ea580c;
+            --brand-soft: #ffedd5;
+            --green: #15803d;
+            --shadow: 0 24px 70px rgba(120, 53, 15, 0.13);
+            --shadow-soft: 0 14px 40px rgba(15, 23, 42, 0.09);
+            --radius-xl: 30px;
+            --radius-lg: 22px;
+            --radius-md: 15px;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #11100f;
+            --surface: rgba(31, 28, 26, 0.9);
+            --surface-solid: #211e1c;
+            --surface-soft: #2a211a;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --line: rgba(226, 232, 240, 0.14);
+            --brand: #fb923c;
+            --brand-2: #f97316;
+            --brand-soft: rgba(249, 115, 22, 0.16);
+            --green: #4ade80;
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+            --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 8% 10%, rgba(251, 146, 60, 0.22), transparent 30rem),
+                radial-gradient(circle at 92% 16%, rgba(34, 197, 94, 0.12), transparent 26rem),
+                var(--bg);
+            line-height: 1.65;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .skip-link {
+            position: fixed;
+            left: 16px;
+            top: -80px;
+            z-index: 1000;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: var(--text);
+            color: var(--surface-solid);
+            text-decoration: none;
+            transition: top 160ms ease;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(18px);
+            background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            width: min(1180px, calc(100% - 32px));
+            min-height: 74px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.25);
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link,
+        .icon-button {
+            min-height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+        }
+
+        .nav-link {
+            padding: 9px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .icon-button {
+            width: 42px;
+            padding: 0;
+        }
+
+        .nav-link:hover,
+        .icon-button:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--brand) 58%, var(--line));
+            background: var(--brand-soft);
+        }
+
+        main {
+            overflow: hidden;
+        }
+
+        .hero {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 84px 0 44px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+            align-items: center;
+            gap: 46px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            color: var(--brand);
+            background: var(--brand-soft);
+            border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 15%, transparent);
+        }
+
+        h1 {
+            margin: 22px 0 18px;
+            max-width: 800px;
+            font-size: clamp(2.35rem, 6vw, 4.8rem);
+            line-height: 1.04;
+            letter-spacing: -0.055em;
+        }
+
+        .text-gradient {
+            color: transparent;
+            background: linear-gradient(115deg, var(--brand), var(--brand-2), #f59e0b);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .hero-copy > p {
+            max-width: 690px;
+            margin: 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 1.7vw, 1.13rem);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            min-height: 48px;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 11px 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 15px 28px rgba(234, 88, 12, 0.22);
+        }
+
+        .button-primary:hover {
+            box-shadow: 0 18px 34px rgba(234, 88, 12, 0.31);
+        }
+
+        .button-secondary {
+            color: var(--text);
+            background: var(--surface);
+            border-color: var(--line);
+        }
+
+        .hero-panel {
+            position: relative;
+            min-height: 360px;
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background:
+                linear-gradient(155deg, rgba(180, 83, 9, 0.94), rgba(234, 88, 12, 0.72)),
+                url("assets/agus-setyo-muntohar.webp") center 18% / cover;
+            color: white;
+            box-shadow: var(--shadow);
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .hero-panel::before,
+        .hero-panel::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .hero-panel::before {
+            width: 210px;
+            height: 210px;
+            right: -70px;
+            top: -60px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .hero-panel::after {
+            width: 130px;
+            height: 130px;
+            right: 38px;
+            top: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .hero-panel .glass {
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 20px;
+            background: rgba(30, 17, 8, 0.36);
+            backdrop-filter: blur(13px);
+        }
+
+        .hero-panel strong {
+            display: block;
+            font-size: 1.12rem;
+        }
+
+        .hero-panel span {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.9rem;
+        }
+
+        .section {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 48px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 8px;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            line-height: 1.18;
+            letter-spacing: -0.035em;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .profile-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(190px, 0.82fr) minmax(0, 1.18fr);
+            min-height: 440px;
+            border-radius: var(--radius-xl);
+            background: var(--surface-solid);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            transform: translateY(16px);
+            opacity: 0;
+            transition: transform 480ms cubic-bezier(.2,.75,.2,1), opacity 480ms ease, box-shadow 180ms ease;
+        }
+
+        .profile-card.is-visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .profile-card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .profile-photo {
+            position: relative;
+            min-height: 100%;
+            overflow: hidden;
+            background: var(--brand-soft);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 500ms cubic-bezier(.2,.75,.2,1);
+        }
+
+        .profile-card:hover .profile-photo img {
+            transform: scale(1.035);
+        }
+
+        .profile-photo::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 40%;
+            background: linear-gradient(transparent, rgba(15, 23, 42, 0.42));
+            pointer-events: none;
+        }
+
+        .photo-badge {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            z-index: 1;
+            padding: 7px 11px;
+            border-radius: 999px;
+            color: white;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(9px);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .profile-content {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-content h3 {
+            margin: 0;
+            font-size: clamp(1.25rem, 2.1vw, 1.72rem);
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+        }
+
+        .role {
+            margin: 8px 0 0;
+            color: var(--brand);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .affiliation {
+            margin: 4px 0 18px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .expertise-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .chip {
+            padding: 7px 10px;
+            border-radius: 999px;
+            color: color-mix(in srgb, var(--text) 86%, var(--brand));
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            font-size: 0.73rem;
+            font-weight: 600;
+        }
+
+        .email-box {
+            padding: 13px 14px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+        }
+
+        .email-box a {
+            overflow-wrap: anywhere;
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .copy-button {
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 10px;
+            padding: 7px 10px;
+            color: var(--brand);
+            background: var(--brand-soft);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 22px;
+        }
+
+        .card-actions .button {
+            min-height: 43px;
+            padding: 9px 12px;
+            font-size: 0.78rem;
+        }
+
+        .text-button {
+            margin-top: 12px;
+            border: 0;
+            padding: 0;
+            align-self: flex-start;
+            color: var(--brand);
+            background: transparent;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        .details {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 260ms ease;
+        }
+
+        .details > div {
+            overflow: hidden;
+        }
+
+        .details.is-open {
+            grid-template-rows: 1fr;
+        }
+
+        .details p {
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-size: 0.83rem;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .info-panel,
+        .form-panel {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            background: var(--surface-solid);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .info-panel {
+            padding: 32px;
+            background:
+                linear-gradient(145deg, color-mix(in srgb, var(--brand-soft) 74%, var(--surface-solid)), var(--surface-solid));
+        }
+
+        .info-panel h2,
+        .form-panel h2 {
+            margin: 0;
+            font-size: clamp(1.55rem, 3vw, 2.15rem);
+            line-height: 1.2;
+            letter-spacing: -0.035em;
+        }
+
+        .info-panel > p,
+        .form-panel header p {
+            color: var(--muted);
+        }
+
+        .contact-facts {
+            display: grid;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .fact {
+            padding: 15px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 38px 1fr;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+        }
+
+        .fact-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: var(--brand);
+            background: var(--brand-soft);
+            font-weight: 800;
+        }
+
+        .fact strong {
+            display: block;
+            font-size: 0.86rem;
+        }
+
+        .fact span,
+        .fact a {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+        }
+
+        .form-panel {
+            padding: 32px;
+        }
+
+        .form-panel header {
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 12px 14px;
+            color: var(--text);
+            background: var(--surface-soft);
+            outline: none;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        .field textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--brand);
+            background: var(--surface-solid);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent);
+        }
+
+        .form-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 0.72rem;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .privacy-note {
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-size: 0.72rem;
+        }
+
+        .footer {
+            margin-top: 52px;
+            border-top: 1px solid var(--line);
+            background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+        }
+
+        .footer-inner {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 26px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .footer a {
+            color: var(--brand);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            z-index: 500;
+            min-width: min(360px, calc(100% - 32px));
+            padding: 13px 16px;
+            border-radius: 14px;
+            color: white;
+            background: rgba(15, 23, 42, 0.94);
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.25);
+            transform: translate(-50%, 140%);
+            opacity: 0;
+            pointer-events: none;
+            text-align: center;
+            transition: transform 220ms ease, opacity 220ms ease;
+        }
+
+        .toast.is-visible {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 90;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 12px 28px rgba(234, 88, 12, 0.25);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+
+        .to-top.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        @media (max-width: 980px) {
+            .hero,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 64px;
+            }
+
+            .hero-panel {
+                min-height: 330px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav-inner {
+                min-height: 66px;
+            }
+
+            .brand-copy {
+                display: none;
+            }
+
+            .nav-link span {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 44px;
+            }
+
+            .hero-actions,
+            .form-actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo {
+                min-height: 330px;
+            }
+
+            .profile-content,
+            .info-panel,
+            .form-panel {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-full {
+                grid-column: auto;
+            }
+
+            .card-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <nav class="navbar" aria-label="Navigasi utama">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="Kembali ke halaman utama">
+                <span class="brand-mark" aria-hidden="true">UMY</span>
+                <span class="brand-copy">
+                    Teknik Sipil UMY
+                    <small>Halaman kontak dosen</small>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+                <a class="nav-link" href="index.html" title="Kembali ke beranda">
+                    <span aria-hidden="true">←</span>
+                    <span>Beranda</span>
+                </a>
+                <button class="icon-button" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+                    <span id="themeIcon" aria-hidden="true">☾</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="konten-utama">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <span class="eyebrow">Kontak akademik</span>
+                <h1 id="hero-title">Hubungi Peneliti dengan <span class="text-gradient">lebih mudah.</span></h1>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#dosen">Lihat profil dosen</a>
+                    <a class="button button-secondary" href="#kirim-pesan">Tulis pesan</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel" aria-label="Informasi program studi">
+                <div class="glass">
+                    <strong>Program Studi Teknik Sipil</strong>
+                    <span>Fakultas Teknik · Universitas Muhammadiyah Yogyakarta</span>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section" id="dosen" aria-labelledby="dosen-title">
+            <div class="section-heading">
+                <h2 id="dosen-title">Dosen Peneliti</h2>
+            </div>
+
+            <div class="profile-grid">
+                <article class="profile-card reveal" data-email="muntohar@umy.ac.id" data-name="Prof. Agus Setyo Muntohar">
+                    <div class="profile-photo">
+                        <img src="assets/agus-setyo-muntohar.webp" alt="Foto profil Prof. Agus Setyo Muntohar" loading="eager">
+                        <span class="photo-badge">Guru Besar Teknik Sipil</span>
+                    </div>
+                    <div class="profile-content">
+                        <h3>Agus Setyo Muntohar, Ph.D.(Eng.)</h3>
+                        <p class="role">Geotechnical Engineering</p>
+                        <p class="affiliation">Program Studi Teknik Sipil · Fakultas Teknik · UMY</p>
+
+                        <div class="expertise-list" aria-label="Bidang keahlian">
+                            <span class="chip">Geoteknik</span>
+                            <span class="chip">Mitigasi longsor</span>
+                            <span class="chip">Perbaikan tanah</span>
+                        </div>
+
+                        <div class="email-box">
+                            <a href="mailto:muntohar@umy.ac.id">muntohar@umy.ac.id</a>
+                            <button class="copy-button" type="button" data-copy="muntohar@umy.ac.id">Salin</button>
+                        </div>
+
+                        <button class="text-button details-toggle" type="button" aria-expanded="false">Lihat ringkasan profil ↓</button>
+                        <div class="details">
+                            <div>
+                                <p>Fokus pada rekayasa geoteknik, mekanika tanah, perbaikan tanah, serta mitigasi risiko bencana tanah longsor.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="button button-primary choose-contact" type="button">Pilih untuk dihubungi</button>
+                            <a class="button button-secondary" href="https://riset.umy.ac.id/find-our-researchers/" target="_blank" rel="noopener noreferrer">Profil UMY ↗</a>
+                            <a class="button button-secondary" href="mailto:muntohar@umy.ac.id">Kirim email</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="profile-card reveal" data-email="anihairani@umy.ac.id" data-name="Dr. Ani Hairani">
+                    <div class="profile-photo">
+                        <img src="assets/ani-hairani.webp" alt="Foto profil Dr. Ani Hairani" loading="lazy">
+                        <span class="photo-badge">Dosen Teknik Sipil</span>
+                    </div>
+                    <div class="profile-content">
+                        <h3>Dr. Ir. Ani Hairani, S.T., M.Eng.</h3>
+                        <p class="role">Water Resources Engineering</p>
+                        <p class="affiliation">Program Studi Teknik Sipil · Fakultas Teknik · UMY</p>
+
+                        <div class="expertise-list" aria-label="Bidang keahlian">
+                            <span class="chip">Sumber daya air</span>
+                            <span class="chip">Hidrologi</span>
+                            <span class="chip">Mitigasi banjir</span>
+                        </div>
+
+                        <div class="email-box">
+                            <a href="mailto:anihairani@umy.ac.id">anihairani@umy.ac.id</a>
+                            <button class="copy-button" type="button" data-copy="anihairani@umy.ac.id">Salin</button>
+                        </div>
+
+                        <button class="text-button details-toggle" type="button" aria-expanded="false">Lihat ringkasan profil ↓</button>
+                        <div class="details">
+                            <div>
+                                <p>Aktif pada bidang teknik sumber daya air, analisis hujan, hidrologi, jaringan air, dan kajian mitigasi banjir.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="button button-primary choose-contact" type="button">Pilih untuk dihubungi</button>
+                            <a class="button button-secondary" href="https://journal.umy.ac.id/index.php/bce/about/editorialTeam" target="_blank" rel="noopener noreferrer">Profil UMY ↗</a>
+                            <a class="button button-secondary" href="mailto:anihairani@umy.ac.id">Kirim email</a>
+                        </div>
+                    </div>
+                </article>
+
+             <section class="section" id="dosen" aria-labelledby="dosen-title">
+            <div class="section-heading">
+                <h2 id="dosen-title">Anggota Peneliti</h2>
+            </div>
+
+                    <article class="profile-card reveal" data-email="wahid12jander@gmail.com" data-name="Wahid Genta">
+                    <div class="profile-photo">
+                        <img src="assets/wahid-genta.webp" alt="Foto profil Wahid Genta" loading="lazy">
+                        <span class="photo-badge">Mahasiswa Teknik Sipil</span>
+                    </div>
+                    <div class="profile-content">
+                        <h3>Wahid Genta Nur Mahendra, S.T.</h3>
+                        <p class="affiliation">Program Studi Teknik Sipil · Fakultas Teknik · UMY</p>
+
+                        <div class="email-box">
+                            <a href="mailto:wahid12jander@gmail.com">wahid12jander@gmail.com</a>
+                            <button class="copy-button" type="button" data-copy="wahid12jander@gmail.com">Salin</button>
+                        </div>
+
+                        <button class="text-button details-toggle" type="button" aria-expanded="false">Lihat ringkasan profil ↓</button>
+                        <div class="details">
+                            <div>
+                                <p>Seorang mahasiswa Teknik Sipil angkatan 2022.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="button button-primary choose-contact" type="button">Pilih untuk dihubungi</button>
+                            <a class="button button-secondary" href="mailto:wahid12jander@gmail.com">Kirim email</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="kirim-pesan" aria-labelledby="message-title">
+            <div class="contact-layout">
+                <aside class="info-panel">
+                    <h2>Informasi institusi</h2>
+                    <p>Gunakan email institusi untuk keperluan konsultasi akademik, penelitian, atau penjadwalan pertemuan.</p>
+
+                    <div class="contact-facts">
+                        <div class="fact">
+                            <span class="fact-icon" aria-hidden="true">⌂</span>
+                            <div>
+                                <strong>Teknik Sipil UMY</strong>
+                                <span>Gedung G5 Lantai 1, Universitas Muhammadiyah Yogyakarta</span>
+                            </div>
+                        </div>
+
+                        <div class="fact">
+                            <span class="fact-icon" aria-hidden="true">◎</span>
+                            <div>
+                                <strong>Alamat kampus</strong>
+                                <span>Jl. Brawijaya, Tamantirto, Kasihan, Bantul, Daerah Istimewa Yogyakarta</span>
+                            </div>
+                        </div>
+
+                        <div class="fact">
+                            <span class="fact-icon" aria-hidden="true">@</span>
+                            <div>
+                                <strong>Email institusi</strong>
+                                <a href="https://journal.umy.ac.id/index.php/bce/about/contact" target="_blank" rel="noopener noreferrer">Lihat halaman kontak resmi UMY ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="form-panel">
+                    <header>
+                        <h2 id="message-title">Susun pesan email</h2>
+                        <p>Isi formulir berikut. Tombol kirim akan membuka aplikasi email dengan penerima, subjek, dan isi pesan yang sudah disiapkan.</p>
+                    </header>
+
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="recipient">Penerima</label>
+                                <select id="recipient" name="recipient" required>
+                                    <option value="">Pilih penerima</option>
+                                    <option value="muntohar@umy.ac.id">Prof. Agus Setyo Muntohar</option>
+                                    <option value="anihairani@umy.ac.id">Dr. Ani Hairani</option>
+                                    <option value="wahid12jander@gmail.com">Wahid Genta</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="senderName">Nama Anda</label>
+                                <input id="senderName" name="senderName" type="text" autocomplete="name" placeholder="Nama lengkap" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="senderEmail">Email Anda</label>
+                                <input id="senderEmail" name="senderEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="subject">Subjek</label>
+                                <input id="subject" name="subject" type="text" placeholder="Contoh: Konsultasi tugas akhir" maxlength="120" required>
+                            </div>
+
+                            <div class="field field-full">
+                                <label for="message">Pesan</label>
+                                <textarea id="message" name="message" placeholder="Tuliskan maksud dan kebutuhan Anda secara ringkas..." maxlength="1200" required></textarea>
+                                <div class="form-meta">
+                                    <span>Gunakan bahasa yang sopan dan sertakan identitas akademik.</span>
+                                    <span><span id="messageCount">0</span>/1200</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="button button-primary" type="submit">Buka aplikasi email</button>
+                            <button class="button button-secondary" id="resetForm" type="reset">Bersihkan formulir</button>
+                        </div>
+
+                        <p class="privacy-note">Formulir ini tidak menyimpan atau mengirim data ke server. Pesan diteruskan melalui aplikasi email bawaan perangkat Anda.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>© <span id="currentYear"></span> Halaman kontak akademik Teknik Sipil UMY.</span>
+            <a href="index.html">Kembali ke halaman utama</a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+    <script>
+        "use strict";
+
+        const root = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+        const toast = document.getElementById("toast");
+        const form = document.getElementById("contactForm");
+        const recipient = document.getElementById("recipient");
+        const message = document.getElementById("message");
+        const messageCount = document.getElementById("messageCount");
+        const toTop = document.getElementById("toTop");
+        let toastTimer = null;
+
+        function showToast(text) {
+            toast.textContent = text;
+            toast.classList.add("is-visible");
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(function () {
+                toast.classList.remove("is-visible");
+            }, 2400);
+        }
+
+        function applyTheme(theme) {
+            root.dataset.theme = theme;
+            themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "dark" ? "Gunakan tema terang" : "Gunakan tema gelap"
+            );
+        }
+
+        const savedTheme = localStorage.getItem("contact-theme");
+        const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        applyTheme(savedTheme || preferredTheme);
+
+        themeToggle.addEventListener("click", function () {
+            const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+            localStorage.setItem("contact-theme", nextTheme);
+        });
+
+        document.querySelectorAll("[data-copy]").forEach(function (button) {
+            button.addEventListener("click", async function () {
+                const value = button.dataset.copy;
+
+                try {
+                    await navigator.clipboard.writeText(value);
+                    showToast("Email berhasil disalin: " + value);
+                } catch (error) {
+                    const fallback = document.createElement("textarea");
+                    fallback.value = value;
+                    fallback.setAttribute("readonly", "");
+                    fallback.style.position = "fixed";
+                    fallback.style.opacity = "0";
+                    document.body.appendChild(fallback);
+                    fallback.select();
+                    document.execCommand("copy");
+                    fallback.remove();
+                    showToast("Email berhasil disalin: " + value);
+                }
+            });
+        });
+
+        document.querySelectorAll(".details-toggle").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const details = button.nextElementSibling;
+                const open = details.classList.toggle("is-open");
+                button.setAttribute("aria-expanded", String(open));
+                button.textContent = open
+                    ? "Tutup ringkasan profil ↑"
+                    : "Lihat ringkasan profil ↓";
+            });
+        });
+
+        document.querySelectorAll(".choose-contact").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const card = button.closest(".profile-card");
+                recipient.value = card.dataset.email;
+                document.getElementById("kirim-pesan").scrollIntoView({ behavior: "smooth" });
+                window.setTimeout(function () {
+                    document.getElementById("senderName").focus({ preventScroll: true });
+                }, 520);
+                showToast(card.dataset.name + " dipilih sebagai penerima.");
+            });
+        });
+
+        function downloadVCard(card) {
+            const name = card.dataset.name;
+            const email = card.dataset.email;
+            const vCard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:" + name,
+                "ORG:Universitas Muhammadiyah Yogyakarta;Program Studi Teknik Sipil",
+                "EMAIL;TYPE=INTERNET,WORK:" + email,
+                "ADR;TYPE=WORK:;;Gedung G5 Lantai 1, Jl. Brawijaya;Kasihan;Bantul;Daerah Istimewa Yogyakarta;55183;Indonesia",
+                "END:VCARD"
+            ].join("\r\n");
+
+            const blob = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".vcf";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+            showToast("vCard " + name + " berhasil dibuat.");
+        }
+
+        document.querySelectorAll(".vcard-button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                downloadVCard(button.closest(".profile-card"));
+            });
+        });
+
+        message.addEventListener("input", function () {
+            messageCount.textContent = String(message.value.length);
+        });
+
+        form.addEventListener("reset", function () {
+            window.setTimeout(function () {
+                messageCount.textContent = "0";
+                showToast("Formulir telah dibersihkan.");
+            }, 0);
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const senderName = document.getElementById("senderName").value.trim();
+            const senderEmail = document.getElementById("senderEmail").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const messageText = message.value.trim();
+            const body = [
+                "Yth. Bapak/Ibu Dosen,",
+                "",
+                messageText,
+                "",
+                "Hormat saya,",
+                senderName,
+                senderEmail
+            ].join("\n");
+
+            const mailto = "mailto:" + encodeURIComponent(recipient.value) +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+            showToast("Membuka aplikasi email...");
+            window.location.href = mailto;
+        });
+
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.16 });
+
+        document.querySelectorAll(".reveal").forEach(function (element) {
+            revealObserver.observe(element);
+        });
+
+        window.addEventListener("scroll", function () {
+            toTop.classList.toggle("is-visible", window.scrollY > 640);
+        }, { passive: true });
+
+        toTop.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.getElementById("currentYear").textContent = String(new Date().getFullYear());
+    </script>
+</body>
+</html>
